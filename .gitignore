@@ -1,0 +1,26 @@
+/target/
+.env
+.env.*
+/tdjson.dll
+/libtdjson.so
+/libtdjson.dylib
+/.native/
+__pycache__/
+
+# Local Telegram profiles, drafts and cached data
+session-v*.bin
+profile.lock
+drafts.json
+ui_prefs.json
+*.session
+*.session-journal
+*.session-wal
+*.session-shm
+/data/mtproto/
+/tdata/
+/cache/
+
+# Local logs and Windows crash dumps
+*.log
+*.dmp
+*.mdmp

@@ -1,0 +1,57 @@
+[package]
+name = "phoenixgram"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "GPL-3.0-or-later"
+
+[dependencies]
+anyhow = "1"
+async-channel = "2"
+directories = "6"
+gpui-kit = "=0.12.0"
+base64 = "0.22"
+grammers-client = "=0.12.0"
+grammers-session = { version = "=0.12.0", default-features = false, features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+qrcode = { version = "0.14", default-features = false }
+getrandom = "=0.4.3"
+image = { version = "=0.25.10", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+serde_json = "1"
+jiff = "=1.1.0"
+tiny-skia = { version = "=0.12.0", default-features = false, features = ["std", "simd"] }
+flate2 = "=1.1.11"
+raw-window-handle = "=0.6.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-core = "=0.62.2"
+windows = { version = "=0.62.2", features = ["Win32_Foundation", "Win32_Graphics_Imaging", "Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant"] }
+windows-sys = { version = "0.61", features = ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_Globalization", "Win32_UI_Input_KeyboardAndMouse", "Win32_Graphics_Dwm", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_UI_Shell"] }
+
+[target.'cfg(windows)'.build-dependencies]
+embed-resource = "=3.0.12"
+
+# Keep debugging and development credentials available while optimizing UI frame work.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package.gpui-pre]
+opt-level = 2
+
+[profile.dev.package.gpui-pre-windows]
+opt-level = 2
+
+[profile.dev.package.taffy]
+opt-level = 2
+
+[profile.dev.package.image-webp]
+opt-level = 3
+
+[profile.dev.package.tiny-skia]
+opt-level = 3
+
+[profile.dev.package.tiny-skia-path]
+opt-level = 3
